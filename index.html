@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e8">
+  <meta name="description" content="客語拼音查詢、多語對照與歌曲創作靈感工作台。">
+  <title>客語拼音對照與歌曲創作靈感工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-mark" href="#top" aria-label="回到頁首">客語<br>創作室</a>
+      <div class="header-copy" id="top">
+        <p class="eyebrow">HAKKA SOUND STUDIO <span>✳</span> 拼音 × 歌詞 × 靈感</p>
+        <h1>客語拼音對照與歌曲<br class="mobile-break">創作靈感工作台</h1>
+        <p class="subtitle">提供客語拼音查詢、多語對照與 AI 音樂生成 Prompt 創作工具</p>
+      </div>
+      <div class="header-note"><span class="note-dot"></span> 靜態資料・即開即用</div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel vocabulary-panel" aria-labelledby="vocabulary-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">01 / WORD LIBRARY</p>
+            <h2 id="vocabulary-title">客語拼音・多語對照</h2>
+          </div>
+          <span class="result-count" id="result-count" aria-live="polite">0 個詞條</span>
+        </div>
+        <section class="quick-lookup" aria-label="客語拼音快速查詢">
+          <label for="quick-lookup-input">輸入一個詞，直接查客語拼音</label>
+          <div class="quick-lookup-field"><span aria-hidden="true">⌕</span><input id="quick-lookup-input" type="text" list="hakka-word-options" placeholder="試試：茶、𠊎、多謝…" autocomplete="off"><datalist id="hakka-word-options"></datalist><kbd>即時查詢</kbd></div>
+          <div class="quick-lookup-result" id="quick-lookup-result" aria-live="polite"></div>
+        </section>
+        <label class="search-box" for="search-input">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="搜尋漢字、拼音或詞義…" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="filter-row" id="category-filters" role="group" aria-label="詞彙分類"></div>
+        <div class="hakka-ribbon" aria-hidden="true">
+          <span class="ribbon-flower">✿</span><span>桐花・茶香・山歌</span><span class="ribbon-seal">客庄</span>
+        </div>
+        <section class="phrase-note-maker" aria-labelledby="phrase-maker-title">
+          <div class="note-maker-heading">
+            <span class="maker-flower" aria-hidden="true">✿</span>
+            <div><h3 id="phrase-maker-title">自己做一張拼音便利貼</h3><p>輸入客語和多語對照，新增到下方詞卡。</p></div>
+          </div>
+          <form id="phrase-note-form" class="phrase-form">
+            <label>漢字<input name="hanzi" type="text" placeholder="例：𠊎" required></label>
+            <label>客語拼音<input name="hakka" type="text" placeholder="例：ngaiˇ" required></label>
+            <label>華語意思<input name="mandarin" type="text" placeholder="例：我"></label>
+            <label>English<input name="english" type="text" placeholder="例：I"></label>
+            <label>日本語<input name="japanese" type="text" placeholder="例：わたし"></label>
+            <button class="add-note-button" type="submit"><span>＋</span> 新增便利貼</button>
+          </form>
+        </section>
+        <section class="phrase-note-board" aria-labelledby="phrase-board-title">
+          <div class="note-board-heading"><h3 id="phrase-board-title">庄頭詞語小抄</h3><span id="phrase-note-count">4 張便利貼</span></div>
+          <div class="phrase-note-list" id="phrase-note-list" aria-live="polite"></div>
+        </section>
+        <div class="entry-list" id="entry-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>☁</span><p>找不到符合的詞彙，試試別的關鍵字吧。</p>
+        </div>
+        <p class="data-note"><span>i</span> 注音及英、日語欄為譯詞讀音參考，並非客語音系轉寫；客語腔調與音值可能因地區略有差異。</p>
+      </section>
+
+      <section class="panel studio-panel" aria-labelledby="studio-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">02 / SONGWRITING STUDIO</p>
+            <h2 id="studio-title">歌曲靈感工作台</h2>
+          </div>
+          <span class="studio-spark" aria-hidden="true">✳</span>
+        </div>
+        <p class="panel-intro">瀏覽現成範本，或選一個場景和聲音，讓客語詞彙成為創作的起點。</p>
+
+        <div class="controls-grid">
+          <label class="select-field"><span>創作主題</span>
+            <input id="theme-select" type="text" list="theme-options" placeholder="輸入主題或選擇建議…" autocomplete="off" aria-label="輸入或選擇創作主題">
+            <datalist id="theme-options"></datalist>
+          </label>
+          <label class="select-field"><span>音樂曲風</span>
+            <input id="genre-select" type="text" list="genre-options" placeholder="輸入曲風或選擇建議…" autocomplete="off" aria-label="輸入或選擇音樂曲風">
+            <datalist id="genre-options"></datalist>
+          </label>
+        </div>
+        <label class="select-field template-select-field"><span>瀏覽歌曲靈感範本</span>
+          <input id="template-select" type="text" list="template-options" placeholder="輸入歌名、主題或曲風來搜尋…" autocomplete="off" aria-label="輸入關鍵字瀏覽歌曲靈感範本">
+          <datalist id="template-options"></datalist>
+        </label>
+        <div class="selected-words" id="selected-words" aria-live="polite">
+          <span class="selected-label">創作詞袋</span>
+          <span class="word-hint" id="word-hint">從左側加入喜歡的詞彙</span>
+          <div class="word-chips" id="word-chips"></div>
+        </div>
+        <button class="generate-button" id="generate-button" type="button">
+          <span>✳</span> 生成創作靈感 <span class="button-arrow">↗</span>
+        </button>
+
+        <article class="inspiration-card" id="inspiration-card" aria-live="polite">
+          <div class="inspiration-topline"><span class="pill" id="inspiration-theme">山城晨景</span><span class="draft-label"><i></i> 靈感草稿</span></div>
+          <h3 id="song-title">山風吹過个朝晨</h3>
+          <p class="mood-summary" id="mood-summary"></p>
+          <div class="lyric-heading"><span>LYRIC SKETCH</span><span>可自由編輯</span></div>
+          <label class="visually-hidden" for="lyrics-editor">歌詞草稿</label>
+          <textarea id="lyrics-editor" spellcheck="false" aria-label="歌詞草稿編輯區"></textarea>
+          <div class="prompt-heading"><span class="prompt-icon">♫</span><div><strong>AI MUSIC PROMPT</strong><small>為音樂生成工具準備的風格描述</small></div></div>
+          <div class="prompt-box" id="prompt-text"></div>
+          <div class="prompt-actions">
+            <button class="copy-button" id="copy-button" type="button"><span>▢</span> 複製 Style Prompt</button>
+            <a class="suno-button" href="https://suno.com/create" target="_blank" rel="noopener noreferrer">
+              <span class="suno-mark" aria-hidden="true">♫</span><span>開啟 Suno 創作</span><span class="external-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="suno-hint">先複製風格 Prompt，再到 Suno 貼上；歌詞草稿可另外複製到 Lyrics 欄位。</p>
+        </article>
+        <p class="studio-footnote">✦ 靈感由內建模板組合；前往 Suno 創作時會開啟新分頁。</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>用聲音記錄庄頭，用文字唱出生活。</span><span>HAKKA SOUND STUDIO <b>✳</b></span></footer>
+  </div>
+</body>
+</html>
